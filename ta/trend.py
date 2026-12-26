@@ -494,46 +494,22 @@ class KSTIndicator(IndicatorMixin):
         min_periods_n3 = 0 if self._fillna else self._window3
         min_periods_n4 = 0 if self._fillna else self._window4
         rocma1 = (
-            (
-                (
-                    self._close
-                    - self._close.shift(self._r1, fill_value=self._close.mean())
-                )
-                / self._close.shift(self._r1, fill_value=self._close.mean())
-            )
+            self._close.pct_change(self._r1, fill_method=None)
             .rolling(self._window1, min_periods=min_periods_n1)
             .mean()
         )
         rocma2 = (
-            (
-                (
-                    self._close
-                    - self._close.shift(self._r2, fill_value=self._close.mean())
-                )
-                / self._close.shift(self._r2, fill_value=self._close.mean())
-            )
+            self._close.pct_change(self._r2, fill_method=None)
             .rolling(self._window2, min_periods=min_periods_n2)
             .mean()
         )
         rocma3 = (
-            (
-                (
-                    self._close
-                    - self._close.shift(self._r3, fill_value=self._close.mean())
-                )
-                / self._close.shift(self._r3, fill_value=self._close.mean())
-            )
+            self._close.pct_change(self._r3, fill_method=None)
             .rolling(self._window3, min_periods=min_periods_n3)
             .mean()
         )
         rocma4 = (
-            (
-                (
-                    self._close
-                    - self._close.shift(self._r4, fill_value=self._close.mean())
-                )
-                / self._close.shift(self._r4, fill_value=self._close.mean())
-            )
+            self._close.pct_change(self._r4, fill_method=None)
             .rolling(self._window4, min_periods=min_periods_n4)
             .mean()
         )
