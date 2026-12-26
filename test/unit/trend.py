@@ -6,6 +6,7 @@ from ta.trend import (
     MACD,
     ADXIndicator,
     CCIIndicator,
+    KSTIndicator,
     PSARIndicator,
     STCIndicator,
     VortexIndicator,
@@ -26,6 +27,18 @@ from ta.trend import (
     vortex_indicator_pos,
     wma_indicator,
 )
+
+
+class TestKSTIndicator(unittest.TestCase):
+    def test_future_prices_do_not_change_history(self):
+        close = pd.Series(range(100, 180), dtype=float)
+        for fillna in (False, True):
+            short = KSTIndicator(close.iloc[:60], fillna=fillna)
+            full = KSTIndicator(close, fillna=fillna)
+            for name in ("kst", "kst_sig", "kst_diff"):
+                expected = getattr(short, name)()
+                self.assertTrue(expected.notna().any())
+                pd.testing.assert_series_equal(expected, getattr(full, name)().iloc[:60])
 
 
 class TestADXIndicator(unittest.TestCase):
